@@ -1,0 +1,135 @@
+/* ============================================================
+   EbenJosh Tech & Services — ressources.css
+   Styles spécifiques à la page "Ressources" (téléchargements,
+   FAQ). Complète style.css : ne redéfinit pas les tokens, le
+   header, le footer ni les composants globaux.
+   ============================================================ */
+
+/* ---------- téléchargements ---------- */
+
+.doc-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+}
+
+.doc-card {
+	display: flex;
+	gap: 18px;
+	background: var(--bg-alt);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 26px;
+	transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+.doc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
+
+.doc-icon {
+	flex: none;
+	width: 46px; height: 56px;
+	border-radius: 6px;
+	background: var(--navy);
+	color: #fff;
+	font-family: var(--font-mono);
+	font-size: .68rem;
+	font-weight: 600;
+	letter-spacing: .04em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.doc-body .code {
+	font-family: var(--font-mono);
+	font-size: .7rem;
+	color: var(--orange-strong);
+	letter-spacing: .06em;
+	display: block;
+	margin-bottom: 8px;
+}
+.doc-body h3 { font-size: 1rem; margin-bottom: 8px; }
+.doc-body p { font-size: .86rem; margin-bottom: 10px; }
+
+.read-more {
+	font-family: var(--font-mono);
+	font-size: .78rem;
+	color: var(--blue);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.doc-card:hover .read-more { color: var(--orange); }
+
+/* ---------- FAQ ---------- */
+
+.faq-list { max-width: 760px; margin: 0 auto; }
+
+.faq-item { border-bottom: 1px solid var(--line); }
+
+.faq-question {
+	width: 100%;
+	background: none;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 20px 4px;
+	text-align: left;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: .98rem;
+	color: var(--ink);
+}
+
+.faq-icon {
+	flex: none;
+	width: 26px; height: 26px;
+	border-radius: 50%;
+	border: 1.5px solid var(--line);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: .95rem;
+	color: var(--orange-strong);
+	transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+
+.faq-answer {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height var(--transition-med);
+}
+.faq-answer p { padding: 0 4px 20px; margin: 0; font-size: .9rem; max-width: 65ch; }
+
+.faq-question[aria-expanded="true"] .faq-icon {
+	transform: rotate(45deg);
+	background: var(--orange);
+	color: #fff;
+	border-color: var(--orange);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+	.doc-grid { grid-template-columns: 1fr; }
+}
+
+[data-reveal] {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity .7s ease, transform .7s ease;
+}
+
+[data-reveal].in {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

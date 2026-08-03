@@ -1,0 +1,205 @@
+/* ============================================================
+   EbenJosh Tech & Services — espace-client.css
+   Styles spécifiques à la page "Espace client" (connexion,
+   avantages, aperçu du tableau de bord). Complète style.css.
+   ============================================================ */
+
+.access-panel {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 30px;
+}
+
+.side {
+	background: var(--bg-alt);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 34px;
+}
+
+.lock-mark {
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--blue-soft);
+	color: var(--blue);
+	font-size: 1.2rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 16px;
+}
+
+.side:nth-child(2) .lock-mark {
+	background: var(--orange-soft);
+	color: var(--orange-strong);
+}
+
+#clientForm {
+	margin-top: 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+#accessMsg {
+	font-family: var(--font-mono);
+	font-size: .82rem;
+	margin-top: 4px;
+}
+
+#accessMsg.ok {
+	color: var(--ok);
+}
+
+#accessMsg.err {
+	color: var(--orange-strong);
+}
+
+/* ---------- avantages ---------- */
+
+.perk-mini {
+	margin-top: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.perk-mini .row {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.perk-mini .code {
+	flex: none;
+	font-family: var(--font-mono);
+	font-size: .72rem;
+	color: var(--orange-strong);
+	letter-spacing: .06em;
+	padding-top: 2px;
+}
+
+.perk-mini h4 {
+	font-size: .92rem;
+	margin-bottom: 4px;
+}
+
+.perk-mini p {
+	font-size: .84rem;
+	margin-bottom: 0;
+}
+
+/* ---------- démo tableau de bord ---------- */
+
+.demo-dashboard {
+	display: none;
+	margin-top: 30px;
+	background: var(--navy);
+	border-radius: var(--radius);
+	overflow: hidden;
+	box-shadow: var(--shadow);
+}
+
+.demo-dashboard.open {
+	display: block;
+}
+
+.demo-head {
+	display: flex;
+	justify-content: space-between;
+	padding: 14px 24px;
+	font-family: var(--font-mono);
+	font-size: .7rem;
+	letter-spacing: .06em;
+	color: #9fb6cc;
+	border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.demo-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1px;
+	background: rgba(255, 255, 255, .08);
+}
+
+.demo-block {
+	background: var(--navy);
+	padding: 22px 24px;
+}
+
+.demo-block h4 {
+	color: #fff;
+	font-size: .86rem;
+	margin-bottom: 14px;
+}
+
+.demo-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 14px;
+	padding: 8px 0;
+	font-size: .82rem;
+	color: #cfe0f2;
+	border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.demo-row:last-child {
+	border-bottom: none;
+}
+
+.status {
+	flex: none;
+	font-family: var(--font-mono);
+	font-size: .64rem;
+	letter-spacing: .05em;
+	padding: 4px 10px;
+	border-radius: var(--radius-pill);
+}
+
+.status.done {
+	background: rgba(46, 158, 91, .18);
+	color: #6fd99a;
+}
+
+.status.progress {
+	background: rgba(247, 148, 29, .18);
+	color: var(--orange);
+}
+
+.status.new {
+	background: rgba(27, 111, 201, .2);
+	color: #7cb8f2;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+	.access-panel {
+		grid-template-columns: 1fr;
+	}
+
+	.demo-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+[data-reveal] {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity .7s ease, transform .7s ease;
+}
+
+[data-reveal].in {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

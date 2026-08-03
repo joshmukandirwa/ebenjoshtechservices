@@ -1,0 +1,145 @@
+/* ============================================================
+   EbenJosh Tech & Services — partenaires.css
+   Styles spécifiques à la page "Partenaires" (logos partenaires,
+   devenir partenaire, fournisseurs). Complète style.css.
+   ============================================================ */
+
+/* ---------- logos partenaires ---------- */
+
+.partner-grid {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 50px;
+}
+
+.partner-logo {
+	filter: grayscale(1);
+	opacity: .7;
+	transition: filter var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.partner-logo:hover {
+	filter: grayscale(0);
+	opacity: 1;
+	transform: translateY(-4px);
+}
+
+/* ---------- devenir partenaire ---------- */
+
+.perk-row {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+}
+
+.perk {
+	background: var(--bg-alt);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 28px 24px;
+	transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.perk:hover {
+	transform: translateY(-6px);
+	box-shadow: var(--shadow-sm);
+	border-color: transparent;
+}
+
+.perk .code {
+	font-family: var(--font-mono);
+	font-size: .72rem;
+	color: var(--orange-strong);
+	letter-spacing: .06em;
+	display: block;
+	margin-bottom: 10px;
+}
+
+.perk h4 {
+	font-size: .96rem;
+	margin-bottom: 6px;
+}
+
+.perk p {
+	font-size: .86rem;
+	margin-bottom: 0;
+}
+
+.cta-row {
+	display: flex;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+/* ---------- fournisseurs ---------- */
+
+.supplier-list {
+	border-top: 1px solid var(--line);
+}
+
+.supplier-row {
+	display: flex;
+	gap: 24px;
+	align-items: baseline;
+	padding: 18px 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.supplier-row .cat {
+	flex: none;
+	width: 180px;
+	font-family: var(--font-mono);
+	font-size: .78rem;
+	letter-spacing: .05em;
+	color: var(--navy-soft);
+	text-transform: uppercase;
+}
+
+html[data-theme="dark"] .supplier-row .cat {
+	color: var(--blue);
+}
+
+.supplier-row .desc {
+	font-size: .9rem;
+	margin: 0;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+	.perk-row {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 560px) {
+	.supplier-row {
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.supplier-row .cat {
+		width: auto;
+	}
+}
+
+[data-reveal] {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity .7s ease, transform .7s ease;
+}
+
+[data-reveal].in {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
